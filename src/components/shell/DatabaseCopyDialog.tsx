@@ -142,7 +142,7 @@ export function useDatabaseCopy({ active, busy, setBusy, onError }: Options) {
       </>}
     </dl>
     {step.kind === 'review' && <p className="ax-copy-detail">
-      {t('仅支持兼容的 Aexus-Note v7 数据库。加锁笔记不会自动解锁。', 'Only compatible Aexus-Note v7 databases are supported. Locked notes stay locked.')}
+      {t('仅支持兼容的 Note v7 数据库。加锁笔记不会自动解锁。', 'Only compatible Note v7 databases are supported. Locked notes stay locked.')}
     </p>}
   </Dialog>;
   return { entry, dialog };

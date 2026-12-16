@@ -51,8 +51,8 @@ pub fn run() {
         if let Some(configuration) = &audit_configuration {
             configuration.fail_before_runtime(&error);
         }
-        let message = format!("Cannot open the independent Aexus-Note workspace: {error}");
-        show_startup_error("Aexus-Note", &message);
+        let message = format!("Cannot open the independent Note workspace: {error}");
+        show_startup_error("Note", &message);
         std::process::exit(1);
     });
 
@@ -64,7 +64,7 @@ pub fn run() {
             configuration.fail_before_runtime(&error);
         }
         let message = format!("Cannot initialize native authentication scope: {error}");
-        show_startup_error("Aexus-Note", &message);
+        show_startup_error("Note", &message);
         std::process::exit(1);
     });
 
@@ -250,8 +250,8 @@ pub fn run() {
         if let Some(configuration) = &audit_configuration {
             configuration.fail_before_runtime(&error.to_string());
         }
-        let message = format!("Cannot initialize Aexus-Note: {error}");
-        show_startup_error("Aexus-Note", &message);
+        let message = format!("Cannot initialize Note: {error}");
+        show_startup_error("Note", &message);
         std::process::exit(1);
     });
     #[cfg(all(debug_assertions, target_os = "macos"))]
@@ -269,7 +269,7 @@ pub fn run() {
     }
     session_monitor::start(app.handle()).unwrap_or_else(|error| {
         let message = format!("Cannot initialize native session monitoring: {error}");
-        show_startup_error("Aexus-Note", &message);
+        show_startup_error("Note", &message);
         std::process::exit(1);
     });
     if app.state::<workspace::Selector>().is_managed() {

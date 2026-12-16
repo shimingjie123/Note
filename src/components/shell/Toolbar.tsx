@@ -88,7 +88,7 @@ export function Toolbar({
         active={sidebarVisible} onClick={onSidebar}><SidebarLeftSymbol size={16.5} strokeWidth={sidebarVisible ? 1.7 : 1.45} /></IconButton>
       {(canGoBack || nodeFlowLabel) && <IconButton label={(nodeFlowLabel ? t('返回节点流图 · ', 'Back to Node Flow · ') + nodeFlowLabel : t('返回上一篇', 'Back')) + ' (' + modifier + '[)'}
         active={!!nodeFlowLabel} disabled={!canGoBack} onClick={onBack}>{nodeFlowLabel ? <Undo2 size={16.5} strokeWidth={1.85} /> : <ChevronLeft size={17} strokeWidth={1.6} />}</IconButton>}
-      <span className="ax-toolbar-window-title" data-tauri-drag-region>Aexus-Note</span>
+      <span className="ax-toolbar-window-title" data-tauri-drag-region>Note</span>
     </div>
     <div className="ax-toolbar-search-slot">
       <div data-size={searchLayout.size} className={'ax-toolbar-search' + (searchOpen ? ' is-active' : '') + (searchQuery ? ' has-query' : '')}

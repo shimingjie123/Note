@@ -87,7 +87,7 @@ export function useNotePassword({ auth, useBiometrics, refresh, onError, recover
     onUnlock: (id, value) => submitPassword(value, { oldPassword: '', hint: '' }, { mode: 'unlock', id }),
     nativeAuthLabel: auth?.method === 'windowsHello' ? 'Windows Hello' : 'Touch ID',
     onNativeUnlock: useBiometrics && auth?.available && auth.enabled ? async id => {
-      const reason = t('在 Aexus-Note 中解锁此笔记', 'Unlock this note in Aexus-Note');
+      const reason = t('在 Note 中解锁此笔记', 'Unlock this note in Note');
       const current = epoch.current;
       await (recoverAccess(id, { kind: 'native', reason }) ?? withWorkspaceWriteBarrier(async () => {
         if (current !== epoch.current) return;

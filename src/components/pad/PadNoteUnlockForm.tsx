@@ -58,7 +58,7 @@ function PadUnlockSession({ noteId, noteTitle, passwordHint, t, onUnlocked, onEr
   const unlock = (password?: string) => trackPadTask(async () => {
     assertPadStore(version);
     if (password === undefined) {
-      await unlockNoteWithNativeAuth(noteId, t('在 Aexus-Note 中解锁此笔记', 'Unlock this note in Aexus-Note'));
+      await unlockNoteWithNativeAuth(noteId, t('在 Note 中解锁此笔记', 'Unlock this note in Note'));
     } else {
       await padRequest('note.unlock', { id: noteId, password });
     }

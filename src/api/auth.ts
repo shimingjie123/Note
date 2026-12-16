@@ -11,7 +11,7 @@ export interface NativeAuthStatus {
 }
 
 function requireDesktop(): void {
-  if (!isTauri()) throw new Error('Native authentication requires the Aexus-Note desktop application.');
+  if (!isTauri()) throw new Error('Native authentication requires the Note desktop application.');
 }
 
 let pendingStatus: Promise<NativeAuthStatus> | undefined;

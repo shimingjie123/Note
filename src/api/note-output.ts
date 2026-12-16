@@ -33,7 +33,7 @@ export async function currentQuickNoteOwner(): Promise<string | null> {
 }
 
 function requireDesktop(): void {
-  if (!isTauri()) throw new Error('Native note output requires the Aexus-Note desktop application.');
+  if (!isTauri()) throw new Error('Native note output requires the Note desktop application.');
 }
 
 /** Flush the editor before calling. Rust loads the freshly authorized, persisted note. */

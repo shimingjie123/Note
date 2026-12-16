@@ -1,4 +1,4 @@
-# Aexus-Note
+# Note
 
 A cross-platform desktop workspace for macOS and Windows, built with Tauri v2, Rust, React/TypeScript, and SQLite WAL/FTS5. It preserves the Schema v7 storage format (the legacy macOS-only Swift implementation remains tagged at `v1.0.0` in Git history).
 

@@ -21,7 +21,7 @@ export interface NativeRtfFile {
 
 function requireDesktop(value: string, label: string): void {
   if (!isTauri()) {
-    throw new Error('Native rich-text conversion requires the Aexus-Note desktop application.');
+    throw new Error('Native rich-text conversion requires the Note desktop application.');
   }
   if (!value.trim()) {
     throw new Error(`${label} is required for native rich-text conversion.`);

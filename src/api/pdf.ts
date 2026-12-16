@@ -20,7 +20,7 @@ export interface VectorPdfFile {
 /** Produces a native vector PDF; the caller owns the existing save-dialog flow. */
 export async function renderVectorPdf(request: VectorPdfRequest): Promise<VectorPdfFile> {
   if (!isTauri()) {
-    throw new Error('Vector PDF export requires the Aexus-Note desktop application.');
+    throw new Error('Vector PDF export requires the Note desktop application.');
   }
   if (!request.svgMarkup.trim() || !Number.isFinite(request.width)
     || !Number.isFinite(request.height) || request.width <= 0 || request.height <= 0) {

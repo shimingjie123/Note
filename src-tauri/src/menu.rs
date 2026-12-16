@@ -299,7 +299,7 @@ fn file_menu(app: &AppHandle, english: bool) -> tauri::Result<Submenu<tauri::Wry
     append(app, &menu, english, &[
         ("", "", "", None),
         ("app.settings", "设置…", "Settings…", Some("CmdOrCtrl+,")),
-        ("app.quit", "退出 Aexus-Note", "Quit Aexus-Note", Some("CmdOrCtrl+Q")),
+        ("app.quit", "退出 Note", "Quit Note", Some("CmdOrCtrl+Q")),
     ])?;
     Ok(menu)
 }
@@ -326,9 +326,12 @@ fn edit_menu(app: &AppHandle, english: bool) -> tauri::Result<Submenu<tauri::Wry
 
 fn format_menu(app: &AppHandle, english: bool) -> tauri::Result<Submenu<tauri::Wry>> {
     let menu = submenu(app, "menu.format", "格式", "Format", english, &[
-        ("format.title", "标题", "Title", Some("CmdOrCtrl+Shift+T")),
-        ("format.heading", "一级标题", "Heading", Some("CmdOrCtrl+Shift+H")),
-        ("format.subheading", "二级标题", "Subheading", Some("CmdOrCtrl+Shift+J")),
+        ("format.title", "一级标题", "Heading 1", Some("CmdOrCtrl+Shift+T")),
+        ("format.heading", "二级标题", "Heading 2", Some("CmdOrCtrl+Shift+H")),
+        ("format.subheading", "三级标题", "Heading 3", Some("CmdOrCtrl+Shift+J")),
+        ("format.heading4", "四级标题", "Heading 4", None),
+        ("format.heading5", "五级标题", "Heading 5", None),
+        ("format.heading6", "六级标题", "Heading 6", None),
         ("format.body", "正文", "Body", Some("CmdOrCtrl+Shift+B")),
         ("format.monostyled", "等宽文本", "Monostyled", Some("CmdOrCtrl+Shift+M")),
         ("format.quote", "引用", "Block Quote", Some("CmdOrCtrl+'")),
@@ -454,10 +457,10 @@ pub(crate) fn build(app: &AppHandle, english: bool) -> tauri::Result<Menu<tauri:
     };
     #[cfg(target_os = "macos")]
     {
-        let application = Submenu::new(app, "Aexus-Note", true)?;
+        let application = Submenu::new(app, "Note", true)?;
         application.append(&PredefinedMenuItem::about(
             app,
-            Some(label(english, "关于 Aexus-Note", "About Aexus-Note")),
+            Some(label(english, "关于 Note", "About Note")),
             Some(about),
         )?)?;
         append(app, &application, english, &[
@@ -467,12 +470,12 @@ pub(crate) fn build(app: &AppHandle, english: bool) -> tauri::Result<Menu<tauri:
         ])?;
         application.append(&PredefinedMenuItem::services(app, Some(label(english, "服务", "Services")))?)?;
         application.append(&PredefinedMenuItem::separator(app)?)?;
-        application.append(&PredefinedMenuItem::hide(app, Some(label(english, "隐藏 Aexus-Note", "Hide Aexus-Note")))?)?;
+        application.append(&PredefinedMenuItem::hide(app, Some(label(english, "隐藏 Note", "Hide Note")))?)?;
         application.append(&PredefinedMenuItem::hide_others(app, Some(label(english, "隐藏其他", "Hide Others")))?)?;
         application.append(&PredefinedMenuItem::show_all(app, Some(label(english, "全部显示", "Show All")))?)?;
         append(app, &application, english, &[
             ("", "", "", None),
-            ("app.quit", "退出 Aexus-Note", "Quit Aexus-Note", Some("CmdOrCtrl+Q")),
+            ("app.quit", "退出 Note", "Quit Note", Some("CmdOrCtrl+Q")),
         ])?;
         menu.append(&application)?;
     }
@@ -502,7 +505,7 @@ pub(crate) fn build(app: &AppHandle, english: bool) -> tauri::Result<Menu<tauri:
         help.append(&PredefinedMenuItem::separator(app)?)?;
         help.append(&PredefinedMenuItem::about(
             app,
-            Some(label(english, "关于 Aexus-Note", "About Aexus-Note")),
+            Some(label(english, "关于 Note", "About Note")),
             Some(about),
         )?)?;
     }
