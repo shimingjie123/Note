@@ -43,7 +43,7 @@ jobs:
           fi
           if ! gh release view "${tag}" >/dev/null 2>&1; then
             gh release create "${tag}" \
-              --title "Aexus-Note ${tag} (macOS & Windows)" \
+              --title "Note ${tag} (macOS & Windows)" \
               --notes "Cross-platform macOS (arm64) and Windows (x64) release."
           fi
           echo "version=${version}" >> "${GITHUB_OUTPUT}"

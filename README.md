@@ -4,10 +4,10 @@ A cross-platform desktop workspace for macOS and Windows, built with Tauri v2, R
 
 ## Downloads
 
-Prebuilt installers are published on [GitHub Releases](https://github.com/Daijunfan/Aexus-Note/releases):
+Prebuilt installers are published on [GitHub Releases](https://github.com/shimingjie123/Note/releases):
 
-- **macOS (Apple Silicon `arm64`)**: [Aexus-Note-macos-arm64.dmg](https://github.com/Daijunfan/Aexus-Note/releases/latest/download/Aexus-Note-macos-arm64.dmg)
-- **Windows (`x64`)**: [Aexus-Note-windows-x64-setup.exe](https://github.com/Daijunfan/Aexus-Note/releases/latest/download/Aexus-Note-windows-x64-setup.exe)
+- **macOS (Apple Silicon `arm64`)**: [Aexus-Note-macos-arm64.dmg](https://github.com/shimingjie123/Note/releases/latest/download/Aexus-Note-macos-arm64.dmg)
+- **Windows (`x64`)**: [Aexus-Note-windows-x64-setup.exe](https://github.com/shimingjie123/Note/releases/latest/download/Aexus-Note-windows-x64-setup.exe)
 
 Both installers bundle the offline Draw.io Pad engine and the matching `aexus` CLI binary (`Aexus-Note.app/Contents/MacOS/aexus` on macOS, `aexus.exe` next to `Aexus-Note.exe` on Windows).
 
