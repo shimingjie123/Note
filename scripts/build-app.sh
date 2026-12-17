@@ -24,8 +24,15 @@ fi
 python3 scripts/extract-drawio-webapp.py
 cargo build --locked --release -p aexus-note-cli
 npx tauri build --bundles app
-bundle="$project_root/target/release/bundle/macos/Aexus-Note.app"
-[[ -d "$bundle/Contents/MacOS" ]] || { printf '%s\n' 'Expected Aexus-Note.app bundle is missing.' >&2; exit 1; }
+bundle=""
+for name in "Note.app" "Aexus-Note.app"; do
+  candidate="$project_root/target/release/bundle/macos/$name"
+  if [[ -d "$candidate/Contents/MacOS" ]]; then
+    bundle="$candidate"
+    break
+  fi
+done
+[[ -n "$bundle" ]] || { printf '%s\n' 'Expected Note.app or Aexus-Note.app bundle is missing.' >&2; exit 1; }
 install -m 755 "$project_root/target/release/aexus" "$bundle/Contents/MacOS/aexus"
 codesign --force --deep --sign - "$bundle"
 codesign --verify --deep --strict "$bundle"
