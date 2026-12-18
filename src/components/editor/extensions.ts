@@ -92,6 +92,19 @@ export const AexusRun = Mark.create({
   renderHTML() { return ["span", { "data-aexus-run": "" }, 0]; },
 });
 
+// WPS / Feishu style superscript (X²) and subscript (X₂); mutually exclusive.
+export const AexusSuperscript = Mark.create({
+  name: "superscript", excludes: "subscript", inclusive: true,
+  parseHTML() { return [{ tag: "sup" }]; },
+  renderHTML() { return ["sup", { class: "ax-editor-script is-superscript" }, 0]; },
+});
+
+export const AexusSubscript = Mark.create({
+  name: "subscript", excludes: "superscript", inclusive: true,
+  parseHTML() { return [{ tag: "sub" }]; },
+  renderHTML() { return ["sub", { class: "ax-editor-script is-subscript" }, 0]; },
+});
+
 export const AexusStyle = Mark.create({
   name: "aexusStyle", inclusive: true,
   addAttributes() {
@@ -233,6 +246,8 @@ export const AexusInteractions = Extension.create<InteractionOptions>({
       "Mod-z": () => { if (isImeActive(this.editor)) return false; this.options.onBlock("undo"); return true; },
       "Mod-Shift-z": () => { if (isImeActive(this.editor)) return false; this.options.onBlock("redo"); return true; },
       "Mod-Shift-x": () => { if (isImeActive(this.editor)) return false; return this.editor.commands.toggleStrike(); },
+      "Mod-Shift-+": () => { if (isImeActive(this.editor)) return false; return this.editor.commands.toggleMark("superscript"); },
+      "Mod-=": () => { if (isImeActive(this.editor)) return false; return this.editor.commands.toggleMark("subscript"); },
       "Mod-y": () => { if (isImeActive(this.editor)) return false; this.options.onBlock("redo"); return true; },
       "Mod-Shift-t": () => setParagraphStyle(this.editor, "title"),
       "Mod-Shift-h": () => setParagraphStyle(this.editor, "heading"),
